@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      SKIP_JDK_VERSION_CHECK: "true"   # sdkmanager 16.0 默认要 JDK17，编译用 JDK11，跳过检查
     steps:
       - uses: actions/checkout@v4
 
