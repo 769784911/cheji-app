@@ -1,0 +1,2 @@
+rootProject.name = "cheji-app"
+include ':app'

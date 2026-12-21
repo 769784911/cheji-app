@@ -1,0 +1,42 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.cheji.app'
+    compileSdk 33
+    buildToolsVersion '33.0.2'
+
+    defaultConfig {
+        applicationId "com.cheji.app"
+        minSdk 17          // Android 4.2.2
+        targetSdk 19
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore.p12")
+            storePassword "android"
+            keyAlias "cheji"
+            keyPassword "android"
+            v1SigningEnabled true   // Android 4.2.2 只认 v1 签名
+            v2SigningEnabled false
+            v3SigningEnabled false
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release  // 同一签名，方便覆盖安装
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
