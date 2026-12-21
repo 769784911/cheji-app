@@ -18,12 +18,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install SDK components
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-33" "build-tools;33.0.2"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          [ -n "$SDK" ] || { echo "ANDROID_HOME 为空"; exit 1; }
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SM" ] || SM="$(command -v sdkmanager)"
+          yes | "$SM" --licenses >/dev/null || true
+          "$SM" "platforms;android-33" "build-tools;33.0.2"
 
       - uses: gradle/actions/setup-gradle@v3
 
