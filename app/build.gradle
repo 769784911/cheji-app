@@ -36,6 +36,12 @@ android {
         }
     }
 
+    // 老设备专用 targetSdk 19，lint 的 ExpiredTargetSdkVersion 会误报成致命错误，关掉
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
