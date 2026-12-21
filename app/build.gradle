@@ -21,7 +21,8 @@ android {
             keyPassword "android"
             v1SigningEnabled true   // Android 4.2.2 只认 v1 签名
             v2SigningEnabled false
-            v3SigningEnabled false
+            enableV3Signing false
+            enableV4Signing false
         }
     }
 
