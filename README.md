@@ -41,6 +41,13 @@ keystore.p12                                         ← 签名密钥（密码 a
 .github/workflows/build.yml                          ← 自动编译流程
 ```
 
+## 编译环境（已验证）
+
+GitHub Actions 跑的是：**JDK 17 + Gradle 7.6.4 + AGP 7.4.2 + compileSdk 33**。
+别升 AGP 8（对超低 minSdk 不友好），也别把 JDK 降回 11（runner 的 sdkmanager 16 要 JDK 17）。
+`android-actions/setup-android@v3` 已弃用（它的 `tools` 包已从 SDK 仓库下架），流程里改成直接调 runner 自带的 sdkmanager。
+注意 Release 直链可能被 GitHub CDN 缓存拿到旧包，急用就看 Actions 的 Artifacts。
+
 ## 本地编译（可选）
 
 装了 JDK 11 + Android SDK 33 的机器上：
